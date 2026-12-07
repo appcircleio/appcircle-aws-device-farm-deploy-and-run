@@ -32,3 +32,14 @@ Output Variables
 - `$AWS_TEST_RESULT`: The run's test result. If this variable returns `FAILED`, your workflow will fail. If you want to ignore this error, you need to enable `Continue with the next step even if this step fails` toggle.
 - `$AWS_OUTPUT_DEVICEPOOL_ARN`: The run's Device Pool ARN result.
 - `$AWS_OUTPUT_APPUPLOAD_ARN`: The run's App Upload ARN result.
+
+## Running tests
+
+Requires the [RSpec](https://rspec.info) gem and the Ruby standard library. No Gemfile or Bundler needed.
+
+```bash
+gem install rspec
+ruby test/test_main.rb
+```
+
+The tests never call AWS or install the AWS CLI. Commands are stubbed, and the environment validation tests run `main.rb` in a subprocess that exits before any command runs. A line coverage report for `main.rb` is printed at the end of the run.
